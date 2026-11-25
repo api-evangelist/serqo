@@ -1,0 +1,27 @@
+aid: serqo
+name: Serqo
+description: 'Serqo is a company surfaced via the API Evangelist harvest backlog (source: new-submission)
+  and added to the network as a stub for full-pipeline profiling.'
+url: https://artifacts.apis.io/serqo/apis.yml
+x-type: company
+x-source: harvest:new-submission
+x-tier: stub
+x-tier-reason: harvest
+specificationVersion: '0.20'
+created: '2026-11-24'
+modified: '2026-11-24'
+tags:
+- Company
+apis: []
+maintainers:
+- FN: Kin Lane
+  email: kin@apievangelist.com
+- FN: APIs.json
+  email: info@apis.io
+common:
+- type: Website
+  url: https://serqo.io/
+- type: Documentation
+  url: https://serqo.io/docs
+x-submission-notes: Search API with keyed REST endpoints
+x-submission-probe: root 200, invented 404, docs 200 (api keys, curl, /v1)
