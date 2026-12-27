@@ -64,34 +64,53 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-Serqo provides a fast SERP API delivering real‑time Google and Bing search results through a simple HTTP interface. Developers can query web, images, news, maps and more with flexible pricing, free credits and roll‑over unused credits. The service supports multiple engines, rate limits per plan, and offers a playground for testing. It aims to simplify search integration for apps, tools and data pipelines.
+Serqo is a search results API that returns structured Google and Bing results for web, image, news and video searches from one endpoint. It also offers Google autocomplete with multi-step keyword expansion, Google Trends trending topics, and an account endpoint that reports plan, credits and limits. Requests use an x-api-key header, and failed requests are not charged. Serqo publishes its own OpenAPI 3.1 contract, official SDKs for six languages and a local MCP server. Accounts start with one-time free credits; paid monthly plans and one-time credit packs are self-serve.
 
-**Areas:** API · Search · SERP · Google · Bing
+**Areas:** Search · SERP · Google · Bing · Autocomplete · Trends · SEO · AI Agents
 
 ## Serqo on APIs.io
 
 Everything profiled for Serqo is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/serqo/](https://apis.io/providers/serqo/)** — or go straight to one of the APIs or properties below.
 
-### APIs (1)
+### APIs (3)
 
-- [Serqo API](https://apis.io/apis/serqo/serqo-api/) — Serqo API as documented publicly: 4 operations. Contract generated from the documentation by API Evangelist (2026-11-24); not the provider's own document.
+- [Serqo Account API](https://apis.io/apis/serqo/serqo-account-api/) — API key account information
+- [Serqo Health API](https://apis.io/apis/serqo/serqo-health-api/) — Service health checks
+- [Serqo Search API](https://apis.io/apis/serqo/serqo-search-api/) — Search requests and supported engines
 
 ### Published properties
 
 Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
-#### JSON Schema (2)
+#### Agentic access (1)
+
+Which operations an agent can call, which act, and which need a human in the loop.
+
+- [Serqo Agentic Access](https://apis.io/agentic-access/serqo/serqo-agentic-access/)
+
+#### JSON Schema (7)
 
 The data models the API reads and writes.
 
+- [AutocompleteRequest](https://apis.io/schemas/serqo/serqo-autocomplete-request/)
+- [MeSuccess](https://apis.io/schemas/serqo/serqo-me-success/)
 - [PostV1SearchRequest](https://apis.io/schemas/serqo/serqo-post-v1-search-request/)
 - [PostV1SearchResponse](https://apis.io/schemas/serqo/serqo-post-v1-search-response/)
+- [SearchRequest](https://apis.io/schemas/serqo/serqo-search-request/)
+- [SearchSuccess](https://apis.io/schemas/serqo/serqo-search-success/)
+- [TrendsRequest](https://apis.io/schemas/serqo/serqo-trends-request/)
 
 #### JSON-LD (1)
 
 Linked-data contexts for the provider's vocabulary.
 
 - [Serqo Context](https://apis.io/jsonld/serqo/serqo-context/)
+
+#### Overlays (1)
+
+OpenAPI overlays, including conversational phrasing for each operation.
+
+- [Serqo Openapi Overlay](https://apis.io/overlays/serqo/serqo-openapi-overlay/)
 
 #### Governance rules (1)
 
@@ -112,43 +131,54 @@ Published plans, tiers and prices.
 
 - [Serqo Plans Pricing](https://apis.io/plans/serqo/serqo-plans-pricing/)
 
+#### Rate limits (2)
+
+Published request limits.
+
+- [Serqo Account Rate Limits](https://apis.io/rate-limits/serqo/serqo-account-rate-limits/)
+- [Serqo Rate Limits](https://apis.io/rate-limits/serqo/serqo-rate-limits/)
+
 ## Where to find this API
 
 Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
 
 - [Website](https://serqo.io/)
 - [Documentation](https://serqo.io/docs)
-- [API reference](https://serqo.io/openapi.yaml)
+- [Getting started](https://serqo.io/docs/quickstart)
+- [API reference](https://serqo.io/docs/reference)
 - [Pricing](https://serqo.io/pricing)
+- [Sign up](https://serqo.io/signin?mode=signup&next=%2Fconsole%2Fplayground)
+- [Support](https://serqo.io/contact)
 - [Terms of service](https://serqo.io/terms)
 - [Privacy policy](https://serqo.io/privacy)
 - [GitHub](https://github.com/serqo-io)
+- [Status](https://serqo.io/status)
 
 ## API Evangelist rating
 
-**Kin Score 50.1** — developing · rubric 0.28.0 · scored 2026-11-25
+**Kin Score 37.1** — thin · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
-| Discoverability | 66.1 |
-| Contract quality | 49.9 |
-| Contract governance | 79.1 |
+| Discoverability | 64.3 |
+| Contract quality | 23.9 |
+| Contract governance | 22.0 |
 | Operational transparency | 4.8 |
 | Developer ergonomics | 42.9 |
-| Access clarity | 59.1 |
+| Access clarity | 61.7 |
 
-**Agent readiness 22.8** — agent-aware
+**Agent readiness 16.9** — agent-aware
 
 | Agent-readiness dimension | Result |
 |---|---|
 | Spec Presence | yes |
 | Agentic Access | — |
 | Reversibility Documented | — |
-| MCP Server | documented (partial credit) |
+| MCP Server | — |
 | Auth Clarity | bearer (partial credit) |
 | Idempotency | — |
 | Error Semantics | — |
-| OpenAPI Examples | partial |
+| OpenAPI Examples | — |
 | Rate Limit Signal | — |
 | Event Surface Described | — |
 | Agent Skills | — |
@@ -163,6 +193,10 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Pagination Ratio | na |
 | Operation Distinctiveness | distinct |
 | MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
 **Regulatory alignment 18.6** — Horizontal (data, software, accessibility, platform)
 
